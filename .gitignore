@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# install.ps1 ghi file này; không đưa vào PR
+opencode.json
