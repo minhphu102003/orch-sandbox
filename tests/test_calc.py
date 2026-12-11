@@ -1,6 +1,8 @@
+import math
+
 import pytest
 
-from calc import add, divide, mul, sub
+from calc import add, divide, mul, sqrt, sub
 
 
 def test_add() -> None:
@@ -58,3 +60,32 @@ def test_divide_negative_by_zero_raises_value_error() -> None:
 def test_divide_zero_by_zero_raises_value_error() -> None:
     with pytest.raises(ValueError, match="^division by zero$"):
         divide(0, 0)
+
+
+def test_sqrt_perfect_square() -> None:
+    assert sqrt(9) == 3.0
+    assert sqrt(16) == 4.0
+
+
+def test_sqrt_returns_float() -> None:
+    assert isinstance(sqrt(9), float)
+
+
+def test_sqrt_real_number() -> None:
+    assert sqrt(2) == math.sqrt(2)
+    assert sqrt(0.5) == math.sqrt(0.5)
+
+
+def test_sqrt_zero() -> None:
+    assert sqrt(0) == 0.0
+    assert sqrt(0.0) == 0.0
+
+
+def test_sqrt_negative_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="^negative input$"):
+        sqrt(-1)
+
+
+def test_sqrt_small_negative_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="^negative input$"):
+        sqrt(-0.5)
